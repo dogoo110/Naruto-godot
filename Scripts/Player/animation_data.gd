@@ -15,6 +15,8 @@ class Frame:
 	var frame_name: String = ""
 	var type : String = ""
 	var value : String = ""
+	var sprite : Texture2D = null
+	var audio_clip : AudioStream = null
 
 class Action:
 	var name: String
@@ -28,6 +30,9 @@ var actions: Dictionary[String, Action] = {}
 # 主入口
 # ==========================
 func load_from_xml(path: String) -> void:
+	var audio_path = "res://Assert/"
+	var sprite_path = path.split(".")[0] + "/"
+	
 	actions.clear()
 	var parser := XMLParser.new()
 	var err := parser.open(path)
@@ -78,6 +83,10 @@ func load_from_xml(path: String) -> void:
 								var current_frame = Frame.new() 
 								current_frame.frame_name = "frameName"
 								current_frame.value = value
+								var sprite = load(sprite_path + value)
+								if sprite:
+									current_frame.sprite = sprite
+									
 								current_frames.append(current_frame)
 
 					"eventName":
@@ -92,6 +101,11 @@ func load_from_xml(path: String) -> void:
 								current_frame.value = ev_val
 							if ev_type: 
 								current_frame.type = ev_type
+								if ev_type == "setSound" or ev_type == "setDSound":
+									var clip = load(audio_path+ev_val)
+									if clip:
+										current_frame.audio_clip = clip
+							
 							current_frames.append(current_frame)
 									
 
