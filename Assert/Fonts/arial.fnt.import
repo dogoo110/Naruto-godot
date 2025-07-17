@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://gemdpav7hy42"
+path="res://.godot/imported/arial.fnt-b1142cdcbc36e7d7ae6e56e71af77b72.fontdata"
+
+[deps]
+
+source_file="res://Assert/Fonts/arial.fnt"
+dest_files=["res://.godot/imported/arial.fnt-b1142cdcbc36e7d7ae6e56e71af77b72.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

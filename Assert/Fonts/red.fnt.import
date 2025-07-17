@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://crupt8wrubpr1"
+path="res://.godot/imported/red.fnt-278d653dc5bc1bd095c39dfdb72bc9b8.fontdata"
+
+[deps]
+
+source_file="res://Assert/Fonts/red.fnt"
+dest_files=["res://.godot/imported/red.fnt-278d653dc5bc1bd095c39dfdb72bc9b8.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cme3j1m2gwenw"
+path="res://.godot/imported/1.fnt-d3e9f1303a91a74cc6af84ac153ce6de.fontdata"
+
+[deps]
+
+source_file="res://Assert/Fonts/1.fnt"
+dest_files=["res://.godot/imported/1.fnt-d3e9f1303a91a74cc6af84ac153ce6de.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
