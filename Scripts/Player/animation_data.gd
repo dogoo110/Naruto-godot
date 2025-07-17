@@ -1,0 +1,108 @@
+extends RefCounted
+class_name AnimationData
+
+# ==========================
+# 数据结构
+# ==========================
+class FrameEvent:
+	var type: String
+	var value: String
+	func _init(p_type: String, p_value: String):
+		type = p_type
+		value = p_value
+
+class Frame:
+	var frame_name: String = ""
+	var type : String = ""
+	var value : String = ""
+
+class Action:
+	var name: String
+	var data: Dictionary = {}
+	var frames: Array[Frame] = []
+
+# 所有动作
+var actions: Dictionary[String, Action] = {}
+
+# ==========================
+# 主入口
+# ==========================
+func load_from_xml(path: String) -> void:
+	actions.clear()
+	var parser := XMLParser.new()
+	var err := parser.open(path)
+	if err != OK:
+		push_error("无法打开 XML: %s" % path)
+		return
+
+	var current_action: Action = null
+	var current_frames: Array[Frame] = []
+
+	while parser.read() == OK:
+		var t := parser.get_node_type()
+		if t == XMLParser.NODE_TEXT or t == XMLParser.NODE_COMMENT or t == XMLParser.NODE_CDATA:
+			continue
+
+		var node := parser.get_node_name()
+
+		match t:
+			XMLParser.NODE_ELEMENT:
+				match node:
+					"action":
+						var act_name := _xml_attr_by_name(parser, "value")
+						current_action = Action.new()
+						current_action.name = act_name
+						actions[act_name] = current_action
+						current_frames = []
+
+					"date":
+						pass # 只是一个容器，不需要额外操作
+
+					"frame":		
+						current_action.frames = current_frames
+
+					"dateName", "coldName":
+						if current_action:
+							parser.read() # 移动到下一个节点（文本）
+							if parser.get_node_type() == XMLParser.NODE_TEXT:
+								var key := _xml_attr_by_name(parser, "type") # 获取上一个节点的 type 属性
+								var value: String = parser.get_node_data().strip_edges()
+								if not value.is_empty():
+									current_action.data[key] = value
+
+					"frameName":
+						parser.read()
+						if parser.get_node_type() == XMLParser.NODE_TEXT:
+							var value: String = parser.get_node_data().strip_edges()
+							if not value.is_empty():
+								var current_frame = Frame.new() 
+								current_frame.frame_name = "frameName"
+								current_frame.value = value
+								current_frames.append(current_frame)
+
+					"eventName":
+							var ev_type := _xml_attr_by_name(parser, "type")
+							parser.read()
+							var ev_val = ""
+							if parser.get_node_type() == XMLParser.NODE_TEXT:
+								ev_val = parser.get_node_data().strip_edges()
+							var current_frame = Frame.new() 
+							current_frame.frame_name = "eventName"
+							if not ev_val.is_empty():
+								current_frame.value = ev_val
+							if ev_type: 
+								current_frame.type = ev_type
+							current_frames.append(current_frame)
+									
+
+			XMLParser.NODE_ELEMENT_END:
+				pass
+	
+# ==========================
+# 工具：按名字取属性值
+# ==========================
+static func _xml_attr_by_name(parser: XMLParser, name: String) -> String:
+	for i in parser.get_attribute_count():
+		if parser.get_attribute_name(i) == name:
+			return parser.get_attribute_value(i)
+	return ""

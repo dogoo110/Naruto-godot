@@ -1,0 +1,208 @@
+[gd_scene load_steps=22 format=3 uid="uid://c5r48mtlkmapu"]
+
+[ext_resource type="Script" uid="uid://co8jrfx7dvaq" path="res://Scripts/Select/select.gd" id="1_1xcod"]
+[ext_resource type="Texture2D" uid="uid://ep83m35vxjfq" path="res://Assert/red_bg.png" id="1_amjvy"]
+[ext_resource type="Texture2D" uid="uid://cgkupvnux43jx" path="res://Assert/Menu/gold_left.png" id="2_arl3v"]
+[ext_resource type="Texture2D" uid="uid://c11nvjqto1fmt" path="res://Assert/menu_bar2.png" id="2_x2dyc"]
+[ext_resource type="Texture2D" uid="uid://b56k734qv7kh5" path="res://Assert/Menu/gold_right.png" id="3_amjvy"]
+[ext_resource type="Texture2D" uid="uid://d2c7ybxaqck3w" path="res://Assert/menu_bar3.png" id="3_hbpjb"]
+[ext_resource type="Texture2D" uid="uid://db6shqsj8pbty" path="res://Assert/Menu/cloud.png" id="4_y5rw4"]
+[ext_resource type="Script" uid="uid://c0bv1ep6cdkjq" path="res://Scripts/Menu/cloud.gd" id="5_1as22"]
+[ext_resource type="Texture2D" uid="uid://ce7w1ro423o3r" path="res://Assert/Select/Naruto_select.png" id="7_1as22"]
+[ext_resource type="Texture2D" uid="uid://1sqjiailfbps" path="res://Assert/Select/Naruto_font.png" id="8_5w4np"]
+[ext_resource type="AudioStream" uid="uid://e8lep73ou3et" path="res://Assert/Audio/Music/select_music.mp3" id="8_amjvy"]
+[ext_resource type="Texture2D" uid="uid://da8ych41v2b1h" path="res://Assert/Select/Naruto_half.png" id="8_is4v0"]
+[ext_resource type="Texture2D" uid="uid://gqashginj455" path="res://Assert/Select/Sakura_select.png" id="10_4s85u"]
+[ext_resource type="Texture2D" uid="uid://54gycr0crggs" path="res://Assert/Select/Sasuke_select.png" id="11_l5dh7"]
+[ext_resource type="Texture2D" uid="uid://dy2bsy8fwopv4" path="res://Assert/Select/start_btn.png" id="12_5w4np"]
+[ext_resource type="Texture2D" uid="uid://bbxxhjswgtf60" path="res://Assert/Select/Kakashi_select.png" id="12_dy3r5"]
+[ext_resource type="Texture2D" uid="uid://crgqseahlpqp3" path="res://Assert/Select/Hinata_select.png" id="13_hueqf"]
+[ext_resource type="Texture2D" uid="uid://dml5uo15k1nat" path="res://Assert/Select/Neji_select.png" id="14_5s60g"]
+[ext_resource type="Texture2D" uid="uid://bjanvctywgsco" path="res://Assert/Select/Tobirama_select.png" id="15_jgcfa"]
+[ext_resource type="Texture2D" uid="uid://bq5wab78kym84" path="res://Assert/Select/Minato_select.png" id="16_gecys"]
+[ext_resource type="Texture2D" uid="uid://b74oaxf6853uf" path="res://Assert/Select/Tsunade_select.png" id="17_ewo4y"]
+
+[node name="Select" type="Node2D" node_paths=PackedStringArray("tx", "tx_txt", "role_node", "soundAll", "start_btn")]
+script = ExtResource("1_1xcod")
+tx = NodePath("CanvasLayer/tx")
+tx_txt = NodePath("CanvasLayer/tx/tx_txt")
+role_node = NodePath("CanvasLayer/Roles")
+soundAll = NodePath("CanvasLayer/soundAll")
+start_btn = NodePath("CanvasLayer/btn_start")
+training_scene_path = "uid://barca0wg3qilt"
+menu_scene_path = "uid://csyqy02armbhs"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="bg" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_amjvy")
+
+[node name="gold_left" type="TextureRect" parent="CanvasLayer/bg"]
+layout_mode = 0
+offset_top = 307.0
+offset_right = 164.0
+offset_bottom = 477.0
+scale = Vector2(2, 2)
+texture = ExtResource("2_arl3v")
+
+[node name="gold_right" type="TextureRect" parent="CanvasLayer/bg"]
+layout_mode = 0
+offset_left = 766.0
+offset_top = 29.0
+offset_right = 943.0
+offset_bottom = 215.0
+scale = Vector2(2, 2)
+texture = ExtResource("3_amjvy")
+
+[node name="cloud_left" type="TextureRect" parent="CanvasLayer/bg"]
+layout_mode = 0
+offset_left = 221.0
+offset_top = 628.0
+offset_right = 365.0
+offset_bottom = 756.0
+rotation = 3.14159
+scale = Vector2(2, 2)
+texture = ExtResource("4_y5rw4")
+script = ExtResource("5_1as22")
+distance = 50.0
+
+[node name="cloud_right" type="TextureRect" parent="CanvasLayer/bg"]
+layout_mode = 0
+offset_left = 876.0
+offset_top = 7.0
+offset_right = 1020.0
+offset_bottom = 135.0
+scale = Vector2(2, 2)
+texture = ExtResource("4_y5rw4")
+script = ExtResource("5_1as22")
+distance = 50.0
+
+[node name="bgMusic" type="AudioStreamPlayer" parent="CanvasLayer"]
+stream = ExtResource("8_amjvy")
+autoplay = true
+
+[node name="tx" type="TextureRect" parent="CanvasLayer"]
+offset_left = -1.0
+offset_top = 353.0
+offset_right = 165.0
+offset_bottom = 543.0
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_is4v0")
+
+[node name="tx_txt" type="TextureRect" parent="CanvasLayer/tx"]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 118.667
+offset_right = 267.0
+offset_bottom = 180.667
+texture = ExtResource("8_5w4np")
+
+[node name="Roles" type="Node" parent="CanvasLayer"]
+
+[node name="Naruto" type="TextureButton" parent="CanvasLayer/Roles"]
+offset_left = 332.0
+offset_top = 50.0
+offset_right = 372.0
+offset_bottom = 115.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("7_1as22")
+
+[node name="Sakura" type="TextureButton" parent="CanvasLayer/Roles"]
+offset_left = 468.0
+offset_top = 50.0
+offset_right = 508.0
+offset_bottom = 115.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("10_4s85u")
+
+[node name="Sasuke" type="TextureButton" parent="CanvasLayer/Roles"]
+offset_left = 617.0
+offset_top = 50.0
+offset_right = 657.0
+offset_bottom = 115.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("11_l5dh7")
+
+[node name="Kakashi" type="TextureButton" parent="CanvasLayer/Roles"]
+offset_left = 762.0
+offset_top = 50.0
+offset_right = 802.0
+offset_bottom = 115.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("12_dy3r5")
+
+[node name="Hinata" type="TextureButton" parent="CanvasLayer/Roles"]
+offset_left = 469.0
+offset_top = 220.0
+offset_right = 509.0
+offset_bottom = 285.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("13_hueqf")
+
+[node name="Neji" type="TextureButton" parent="CanvasLayer/Roles"]
+offset_left = 621.0
+offset_top = 220.0
+offset_right = 661.0
+offset_bottom = 285.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("14_5s60g")
+
+[node name="Tobirama" type="TextureButton" parent="CanvasLayer/Roles"]
+offset_left = 405.0
+offset_top = 400.0
+offset_right = 445.0
+offset_bottom = 465.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("15_jgcfa")
+
+[node name="Minato" type="TextureButton" parent="CanvasLayer/Roles"]
+offset_left = 542.0
+offset_top = 400.0
+offset_right = 582.0
+offset_bottom = 465.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("16_gecys")
+
+[node name="Tsunade" type="TextureButton" parent="CanvasLayer/Roles"]
+offset_left = 679.0
+offset_top = 400.0
+offset_right = 719.0
+offset_bottom = 465.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("17_ewo4y")
+
+[node name="line" type="Node" parent="CanvasLayer"]
+
+[node name="down" type="TextureRect" parent="CanvasLayer/line"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1, 1.5)
+texture = ExtResource("2_x2dyc")
+
+[node name="top" type="TextureRect" parent="CanvasLayer/line"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 25.0
+grow_horizontal = 2
+scale = Vector2(1, 1.5)
+texture = ExtResource("3_hbpjb")
+
+[node name="btn_start" type="TextureButton" parent="CanvasLayer"]
+offset_left = 991.0
+offset_top = 505.0
+offset_right = 1077.0
+offset_bottom = 573.0
+scale = Vector2(1.5, 1.5)
+texture_normal = ExtResource("12_5w4np")
+
+[node name="soundAll" type="AudioStreamPlayer" parent="CanvasLayer"]

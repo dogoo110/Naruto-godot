@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bxn2xgqlq66mt"]
+
+[ext_resource type="Script" uid="uid://2mkerc25ijan" path="res://Scripts/Gloal/EventSound.gd" id="1_mdhjx"]
+
+[node name="EventSound" type="Node" node_paths=PackedStringArray("sound_all")]
+script = ExtResource("1_mdhjx")
+sound_all = NodePath("GloalSound")
+
+[node name="GloalSound" type="AudioStreamPlayer" parent="."]

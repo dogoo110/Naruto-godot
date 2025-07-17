@@ -1,0 +1,77 @@
+在 Godot 中，AutoLoad 单例只能绑定一个脚本，但你可以通过以下方式在一个单例节点下管理多个子节点或逻辑模块，实现“一个入口，多个功能”。
+✅ 推荐结构：单例作为“容器”，子节点作为模块
+✅ 步骤 1：创建单例场景（推荐）
+创建一个场景：Global.tscn
+根节点为 Node（或其他你需要的类型）
+添加多个子节点，每个子节点负责一个模块（如音频、存档、事件等）
+复制
+Global (Node)
+├── AudioManager (AudioManager.gd)
+├── SaveManager (SaveManager.gd)
+├── EventBus (EventBus.gd)
+✅ 步骤 2：将 Global.tscn 设为 AutoLoad
+打开 Project → Project Settings → Autoload
+添加 Global.tscn，命名为 Global
+✅ 步骤 3：从外部访问子节点
+gdscript
+复制
+# 例如访问音频模块
+Global.get_node("AudioManager").play_sound("click")
+
+# 或者通过 @onready 缓存引用
+# 在你的脚本中：
+@onready var audio_manager = Global.get_node("AudioManager")
+✅ 方法 2：单例脚本中手动实例化子节点
+如果你不想用场景，也可以在单例脚本中动态创建子节点：
+gdscript
+复制
+# Global.gd（AutoLoad）
+extends Node
+
+var audio_manager: Node
+var save_manager: Node
+
+func _ready():
+	audio_manager = preload("res://Scripts/AudioManager.gd").new()
+	save_manager = preload("res://Scripts/SaveManager.gd").new()
+	
+	add_child(audio_manager)
+	add_child(save_manager)
+然后你就可以：
+gdscript
+复制
+Global.audio_manager.play_sound("click")
+✅ 方法 3：用脚本类名访问（更结构化）
+如果你给每个子模块定义了 class_name，可以直接实例化并访问：
+gdscript
+复制
+# AudioManager.gd
+class_name AudioManager
+extends Node
+
+func play_sound(name: String):
+	print("Playing:", name)
+gdscript
+复制
+# Global.gd
+extends Node
+
+@onready var audio_manager: AudioManager
+
+func _ready():
+	audio_manager = AudioManager.new()
+	add_child(audio_manager)
+✅ 总结对比
+表格
+复制
+方法	优点	适用场景
+单例场景 + 子节点	可视化结构清晰，易维护	推荐用于中大型项目
+脚本中动态创建	灵活，无需场景文件	小型项目或纯代码控制
+class_name 模块	结构清晰，可复用	模块化设计
+✅ 示例：完整访问方式
+gdscript
+复制
+# 任意脚本中
+Global.get_node("AudioManager").play_sound("menu")
+# 或
+Global.audio_manager.play_sound("menu")

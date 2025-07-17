@@ -1,0 +1,137 @@
+[gd_scene load_steps=13 format=3 uid="uid://csyqy02armbhs"]
+
+[ext_resource type="Texture2D" uid="uid://ep83m35vxjfq" path="res://Assert/red_bg.png" id="1_b23qx"]
+[ext_resource type="Script" uid="uid://n4c3rtuhaic7" path="res://Scripts/Menu/menu.gd" id="1_j5dui"]
+[ext_resource type="AudioStream" uid="uid://clh1nk4vvexsp" path="res://Assert/Audio/Music/menu_music.mp3" id="2_eas8t"]
+[ext_resource type="Texture2D" uid="uid://cgkupvnux43jx" path="res://Assert/Menu/gold_left.png" id="2_iaqyx"]
+[ext_resource type="Texture2D" uid="uid://b56k734qv7kh5" path="res://Assert/Menu/gold_right.png" id="3_j5dui"]
+[ext_resource type="Texture2D" uid="uid://db6shqsj8pbty" path="res://Assert/Menu/cloud.png" id="4_lgfj1"]
+[ext_resource type="Texture2D" uid="uid://7mg440rh05na" path="res://Assert/Menu/avator1.png" id="5_2bpjd"]
+[ext_resource type="Texture2D" uid="uid://c11nvjqto1fmt" path="res://Assert/menu_bar2.png" id="6_e4fo7"]
+[ext_resource type="Script" uid="uid://c0bv1ep6cdkjq" path="res://Scripts/Menu/cloud.gd" id="6_lgfj1"]
+[ext_resource type="Texture2D" uid="uid://d2c7ybxaqck3w" path="res://Assert/menu_bar3.png" id="7_0cs1l"]
+[ext_resource type="Texture2D" uid="uid://cx4k27vbrgwm5" path="res://Assert/Menu/menu02.png" id="9_fx1eh"]
+[ext_resource type="Texture2D" uid="uid://do2u60r3jehvg" path="res://Assert/Menu/menu03.png" id="10_eyp1u"]
+
+[node name="Menu" type="Node2D" node_paths=PackedStringArray("training_btn", "exit_btn", "avator")]
+script = ExtResource("1_j5dui")
+select_scene_path = "uid://c5r48mtlkmapu"
+training_btn = NodePath("CanvasLayer/btnGroup/Training")
+exit_btn = NodePath("CanvasLayer/btnGroup/exit")
+avator = NodePath("CanvasLayer/avator")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="bg" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_b23qx")
+metadata/_edit_lock_ = true
+
+[node name="gold_left" type="TextureRect" parent="CanvasLayer/bg"]
+layout_mode = 0
+offset_top = 307.0
+offset_right = 164.0
+offset_bottom = 477.0
+scale = Vector2(2, 2)
+texture = ExtResource("2_iaqyx")
+
+[node name="gold_right" type="TextureRect" parent="CanvasLayer/bg"]
+layout_mode = 0
+offset_left = 766.0
+offset_top = 29.0
+offset_right = 943.0
+offset_bottom = 215.0
+scale = Vector2(2, 2)
+texture = ExtResource("3_j5dui")
+
+[node name="cloud_left" type="TextureRect" parent="CanvasLayer/bg"]
+layout_mode = 0
+offset_left = 221.0
+offset_top = 628.0
+offset_right = 365.0
+offset_bottom = 756.0
+rotation = 3.14159
+scale = Vector2(2, 2)
+texture = ExtResource("4_lgfj1")
+script = ExtResource("6_lgfj1")
+distance = 50.0
+
+[node name="cloud_right" type="TextureRect" parent="CanvasLayer/bg"]
+layout_mode = 0
+offset_left = 876.0
+offset_top = 7.0
+offset_right = 1020.0
+offset_bottom = 135.0
+scale = Vector2(2, 2)
+texture = ExtResource("4_lgfj1")
+script = ExtResource("6_lgfj1")
+distance = 50.0
+
+[node name="avator" type="TextureRect" parent="CanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -612.0
+offset_top = -462.0
+offset_right = -301.0
+offset_bottom = -197.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(2, 2)
+texture = ExtResource("5_2bpjd")
+expand_mode = 1
+
+[node name="avator_timer" type="Timer" parent="CanvasLayer/avator"]
+wait_time = 5.0
+autostart = true
+
+[node name="line" type="Node" parent="CanvasLayer"]
+
+[node name="down" type="TextureRect" parent="CanvasLayer/line"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1, 1.5)
+texture = ExtResource("6_e4fo7")
+
+[node name="top" type="TextureRect" parent="CanvasLayer/line"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 25.0
+grow_horizontal = 2
+scale = Vector2(1, 1.5)
+texture = ExtResource("7_0cs1l")
+
+[node name="bgMusic" type="AudioStreamPlayer" parent="CanvasLayer"]
+stream = ExtResource("2_eas8t")
+autoplay = true
+
+[node name="btnGroup" type="Node" parent="CanvasLayer"]
+
+[node name="Training" type="TextureButton" parent="CanvasLayer/btnGroup"]
+offset_left = 44.0
+offset_top = 408.0
+offset_right = 203.0
+offset_bottom = 454.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("9_fx1eh")
+
+[node name="exit" type="TextureButton" parent="CanvasLayer/btnGroup"]
+offset_left = 128.0
+offset_top = 512.0
+offset_right = 211.0
+offset_bottom = 552.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("10_eyp1u")
+
+[connection signal="timeout" from="CanvasLayer/avator/avator_timer" to="." method="_on_avator_timeout"]
