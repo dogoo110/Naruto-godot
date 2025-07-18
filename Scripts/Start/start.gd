@@ -57,7 +57,7 @@ func _on_texture_button_pressed():
 	texture_button.disabled = true
 	texture_button.modulate.a = 1.0
 	
-	EventSound.event_sound_play(EventSound.event_sound_emus.confirm)
+	EventSound.event_sound_play(EventSound.event_sound_emus.confirm2)
 	 
 	# 创建 0.5 秒的延迟计时器
 	var timer = get_tree().create_timer(0.5)

@@ -34,11 +34,9 @@ func exit_event():
 	
 func trainning_event():
 	training_btn.disabled = true
-	var length = EventSound.event_sound_play(EventSound.event_sound_emus.arcade)
-	if length > 0.3:
-		length = length - 0.2
+	var length = EventSound.event_sound_play(EventSound.event_sound_emus.confirm)
 	# 创建 0.5 秒的延迟计时器
-	var timer = get_tree().create_timer(length)
+	var timer = get_tree().create_timer(0.5)
 	timer.timeout.connect(_switch_to_select)
 	
 func _switch_to_select():
