@@ -1,7 +1,41 @@
-[gd_scene format=3 uid="uid://barca0wg3qilt"]
+[gd_scene load_steps=5 format=3 uid="uid://barca0wg3qilt"]
+
+[ext_resource type="Texture2D" uid="uid://1edvj4xcxs1u" path="res://Assert/Tiles/tile/floor.png" id="1_fodrd"]
+[ext_resource type="Texture2D" uid="uid://dda8t2uk5367y" path="res://Assert/Tiles/tile/mapbg.png" id="2_6avf1"]
+[ext_resource type="Texture2D" uid="uid://urlhfhwctrnh" path="res://Assert/Tiles/tile/floor2.png" id="2_84tca"]
+[ext_resource type="PackedScene" uid="uid://o2kn0fhthy3o" path="res://Prafabs/player0.tscn" id="3_fodrd"]
 
 [node name="Trainning" type="Node2D"]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
+[node name="bg" type="Sprite2D" parent="Camera2D"]
+z_index = 75
+position = Vector2(0, -212)
+scale = Vector2(2, 2.5)
+texture = ExtResource("2_6avf1")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="map" type="Node" parent="."]
+
+[node name="floor1" type="Sprite2D" parent="map"]
+z_index = 50
+position = Vector2(-16, 139)
+scale = Vector2(2, 2)
+texture = ExtResource("1_fodrd")
+
+[node name="floor2" type="Sprite2D" parent="map"]
+z_index = 50
+position = Vector2(993, 139)
+scale = Vector2(2, 2)
+texture = ExtResource("2_84tca")
+
+[node name="floor3" type="Sprite2D" parent="map"]
+z_index = 50
+position = Vector2(-1038, 139)
+scale = Vector2(2, 2)
+texture = ExtResource("2_84tca")
+
+[node name="Player" parent="." instance=ExtResource("3_fodrd")]
+position = Vector2(-257, 57)

@@ -1,6 +1,19 @@
 extends RefCounted
 class_name AnimationData
 
+
+	
+
+enum ActionType{
+	None,
+	Idle,Walk,Hurt,AirHurt,KnockDown,Float,Dead,nAttack,
+	skill01,skill02,skill03,skill04,skill05,skill06,
+	skill07,skill08,skill09,skill10,skill11,skill12
+}
+	
+	
+	
+
 # ==========================
 # 数据结构
 # ==========================

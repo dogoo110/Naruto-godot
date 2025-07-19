@@ -38,10 +38,10 @@ func _ready() -> void:
 			role_btn.pressed.connect(role_event.bind(role.name))
 	start_btn.pressed.connect(start_event)
 		
-func role_event(name):
+func role_event(hero_name):
 	EventSound.event_sound_play(EventSound.event_sound_emus.cancel)
-	var sprite_tx = load("res://Assert/Select/"+name+"_half.png")
-	var sprite_tx_txt = load("res://Assert/Select/"+name+"_font.png")
+	var sprite_tx = load("res://Assert/Select/"+hero_name+"_half.png")
+	var sprite_tx_txt = load("res://Assert/Select/"+hero_name+"_font.png")
 	tx.texture = sprite_tx
 	tx_txt.texture = sprite_tx_txt
 

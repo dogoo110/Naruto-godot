@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://o2kn0fhthy3o"]
+
+[ext_resource type="Texture2D" uid="uid://dvg2t60co5fsi" path="res://Assert/Element/Naruto/Naruto/Naruto_Idle_001.png" id="1_g2rmq"]
+[ext_resource type="Script" uid="uid://bcr57pbepa211" path="res://Scripts/Player/player.gd" id="1_wqcbt"]
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("spriteBody", "audioBody")]
+y_sort_enabled = true
+script = ExtResource("1_wqcbt")
+spriteBody = NodePath("sprite")
+audioBody = NodePath("audio")
+
+[node name="sprite" type="Sprite2D" parent="."]
+z_index = 100
+y_sort_enabled = true
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_g2rmq")
+
+[node name="audio" type="AudioStreamPlayer" parent="."]
+pitch_scale = 0.5
+
+[node name="animTimer" type="Timer" parent="."]
+process_callback = 0
+wait_time = 0.05
+autostart = true
+
+[connection signal="timeout" from="animTimer" to="." method="_anim_process"]
