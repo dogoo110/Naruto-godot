@@ -67,6 +67,7 @@ func _anim_process() -> void:
 			if frame.audio_clip:
 				var playback = audioBody.get_stream_playback() as AudioStreamPlaybackPolyphonic
 				playback.play_stream(frame.audio_clip)
+		
 	anim_index += 1
 	if anim_index > anim_length - 1:
 		anim_index = 0

@@ -1,0 +1,117 @@
+[gd_scene load_steps=8 format=3 uid="uid://8bq8aha1xcrp"]
+
+[ext_resource type="Texture2D" uid="uid://1edvj4xcxs1u" path="res://Assert/Tiles/tile/floor.png" id="1_r4n85"]
+[ext_resource type="Texture2D" uid="uid://urlhfhwctrnh" path="res://Assert/Tiles/tile/floor2.png" id="2_kqjqs"]
+[ext_resource type="Texture2D" uid="uid://dda8t2uk5367y" path="res://Assert/Tiles/tile/mapbg.png" id="3_gvd5l"]
+[ext_resource type="Texture2D" uid="uid://dot8t6k82rvto" path="res://Assert/Tiles/tile/tree.png" id="3_kqjqs"]
+[ext_resource type="Texture2D" uid="uid://ccuffqvsma3oa" path="res://Assert/Tiles/tile/zhu.png" id="4_gvd5l"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gvd5l"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_r4n85"]
+
+[node name="map_all_01" type="Node"]
+
+[node name="sprite" type="Node" parent="."]
+
+[node name="floor1" type="Sprite2D" parent="sprite"]
+z_index = 50
+position = Vector2(-16, 139)
+scale = Vector2(2, 2)
+texture = ExtResource("1_r4n85")
+
+[node name="floor2" type="Sprite2D" parent="sprite"]
+z_index = 50
+position = Vector2(993, 139)
+scale = Vector2(2, 2)
+texture = ExtResource("2_kqjqs")
+
+[node name="floor3" type="Sprite2D" parent="sprite"]
+z_index = 50
+position = Vector2(-1038, 139)
+scale = Vector2(2, 2)
+texture = ExtResource("2_kqjqs")
+
+[node name="tree" type="Sprite2D" parent="sprite"]
+z_index = 80
+position = Vector2(-67, -205)
+scale = Vector2(2, 2)
+texture = ExtResource("3_kqjqs")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="sprite/tree"]
+position = Vector2(-12, 45.5)
+scale = Vector2(3.5, 3.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sprite/tree/StaticBody2D"]
+shape = SubResource("CircleShape2D_gvd5l")
+
+[node name="zhu" type="Sprite2D" parent="sprite"]
+z_index = 80
+position = Vector2(373, -111)
+scale = Vector2(2, 2)
+texture = ExtResource("4_gvd5l")
+
+[node name="zhu2" type="Sprite2D" parent="sprite"]
+z_index = 80
+position = Vector2(534, -111)
+scale = Vector2(2, 2)
+texture = ExtResource("4_gvd5l")
+
+[node name="zhu3" type="Sprite2D" parent="sprite"]
+z_index = 80
+position = Vector2(201, -109)
+scale = Vector2(2, 2)
+texture = ExtResource("4_gvd5l")
+
+[node name="zhu4" type="Sprite2D" parent="sprite"]
+z_index = 80
+position = Vector2(-271, -106)
+scale = Vector2(2, 2)
+texture = ExtResource("4_gvd5l")
+
+[node name="zhu5" type="Sprite2D" parent="sprite"]
+z_index = 80
+position = Vector2(-444, -108)
+scale = Vector2(2, 2)
+texture = ExtResource("4_gvd5l")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+y_sort_enabled = true
+
+[node name="bg" type="Sprite2D" parent="Camera2D"]
+z_index = 75
+position = Vector2(0, -212)
+scale = Vector2(2, 2.5)
+texture = ExtResource("3_gvd5l")
+
+[node name="board" type="Node" parent="."]
+
+[node name="top" type="StaticBody2D" parent="board"]
+position = Vector2(0, -101)
+rotation = 3.14159
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="board/top"]
+position = Vector2(0, 3)
+shape = SubResource("WorldBoundaryShape2D_r4n85")
+
+[node name="left" type="StaticBody2D" parent="board"]
+position = Vector2(-534, 63)
+rotation = 1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="board/left"]
+position = Vector2(0, 3)
+shape = SubResource("WorldBoundaryShape2D_r4n85")
+
+[node name="right" type="StaticBody2D" parent="board"]
+position = Vector2(538, 97)
+rotation = -1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="board/right"]
+position = Vector2(0, 3)
+shape = SubResource("WorldBoundaryShape2D_r4n85")
+
+[node name="down" type="StaticBody2D" parent="board"]
+position = Vector2(0, 255)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="board/down"]
+shape = SubResource("WorldBoundaryShape2D_r4n85")
