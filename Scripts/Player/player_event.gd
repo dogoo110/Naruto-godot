@@ -44,3 +44,4 @@ func setMove(frame:AnimationData.Frame,dict:Dictionary):
 	var duration = distance * 1.0 / player.player_base.speed
 	tween.tween_property(player, "position:x", player.position.x + distance, duration)
 	
+	
