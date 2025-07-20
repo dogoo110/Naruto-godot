@@ -35,7 +35,7 @@ func _ready():
 	player_event.init(self)
 	#其他事件注册
 	player_event.register("setDelay",setDelay)
-	setDelay
+	
 	
 	change_action(AnimationData.ActionType.Idle)
 
@@ -125,6 +125,4 @@ func _anim_process() -> void:
 		
 func setDelay(frame:AnimationData.Frame,dict:Dictionary):
 	anim_wait = int(frame.value)
-	
-	
 	
