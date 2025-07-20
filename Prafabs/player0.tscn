@@ -1,7 +1,9 @@
 [gd_scene load_steps=4 format=3 uid="uid://o2kn0fhthy3o"]
 
-[ext_resource type="Texture2D" uid="uid://dvg2t60co5fsi" path="res://Assert/Element/Naruto/Naruto/Naruto_Idle_001.png" id="1_g2rmq"]
 [ext_resource type="Script" uid="uid://bcr57pbepa211" path="res://Scripts/Player/player.gd" id="1_wqcbt"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g2rmq"]
+load_path = "res://.godot/imported/Naruto_Idle_001.png-11bb15b6f5f6c845af26afb6fca46f8a.ctex"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wqcbt"]
 
@@ -16,18 +18,11 @@ audioBody = NodePath("audio")
 z_index = 100
 y_sort_enabled = true
 scale = Vector2(2.5, 2.5)
-texture = ExtResource("1_g2rmq")
+texture = SubResource("CompressedTexture2D_g2rmq")
 
 [node name="audio" type="AudioStreamPlayer" parent="."]
 pitch_scale = 0.5
 
-[node name="animTimer" type="Timer" parent="."]
-process_callback = 0
-wait_time = 0.05
-autostart = true
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-scale = Vector2(3, 3)
+scale = Vector2(2, 2)
 shape = SubResource("CircleShape2D_wqcbt")
-
-[connection signal="timeout" from="animTimer" to="." method="_anim_process"]

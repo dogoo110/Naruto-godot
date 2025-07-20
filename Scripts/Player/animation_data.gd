@@ -7,8 +7,24 @@ class_name AnimationData
 enum ActionType{
 	None,
 	Idle,Walk,Hurt,AirHurt,KnockDown,Float,Dead,nAttack,
-	skill01,skill02,skill03,skill04,skill05,skill06,
-	skill07,skill08,skill09,skill10,skill11,skill12
+	skill01,skill02,skill03,skill04,skill05
+	#skill06,skill07,skill08,skill09,skill10,skill11,skill12
+}
+
+var actionTypeDict : Dictionary = {
+	ActionType.Idle:"Idle",
+	ActionType.Walk:"Walk",
+	ActionType.Hurt:"Hurt",
+	ActionType.AirHurt:"AirHurt",
+	ActionType.KnockDown:"KnockDown",
+	ActionType.Float:"Float",
+	ActionType.Dead:"Dead",
+	ActionType.nAttack:"nAttack",
+	ActionType.skill01:"skill01",
+	ActionType.skill02:"skill02",
+	ActionType.skill03:"skill03",
+	ActionType.skill04:"skill04",
+	ActionType.skill05:"skill05",
 }
 	
 	
@@ -39,13 +55,15 @@ class Action:
 # 所有动作
 var actions: Dictionary[String, Action] = {}
 
+
+
 # ==========================
 # 主入口
 # ==========================
 func load_from_xml(path: String) -> void:
 	var audio_path = "res://Assert/"
 	var sprite_path = path.split(".")[0] + "/"
-	
+		
 	actions.clear()
 	var parser := XMLParser.new()
 	var err := parser.open(path)
@@ -78,6 +96,7 @@ func load_from_xml(path: String) -> void:
 
 					"frame":		
 						current_action.frames = current_frames
+					
 
 					"dateName", "coldName":
 						if current_action:
@@ -99,7 +118,7 @@ func load_from_xml(path: String) -> void:
 								var sprite = load(sprite_path + value)
 								if sprite:
 									current_frame.sprite = sprite
-									
+					
 								current_frames.append(current_frame)
 
 					"eventName":

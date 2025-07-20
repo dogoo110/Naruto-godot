@@ -11,4 +11,8 @@ y_sort_enabled = true
 [node name="map_all_01" parent="." instance=ExtResource("1_tmtrf")]
 
 [node name="Player" parent="." instance=ExtResource("3_fodrd")]
+position = Vector2(-237, 15)
+isPlayer = true
+
+[node name="Player2" parent="." instance=ExtResource("3_fodrd")]
 position = Vector2(-247, 176)
