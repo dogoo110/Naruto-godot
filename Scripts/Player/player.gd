@@ -66,8 +66,8 @@ func  _process(delta: float) -> void:
 		 
 	velocity = Input.get_vector("left","right","up","down") * player_base.speed	
 	
-
-var anim_during = 0.0335
+var anim_during_base = 0.0335
+var anim_during = 0
 var last_pro = 0
 	
 func _physics_process(delta: float) -> void:
@@ -81,7 +81,6 @@ func _physics_process(delta: float) -> void:
 		last_pro = 0
 	last_pro += delta
 	
-
 func player_contrl():	
 	#根据速度切换动画
 	if velocity == Vector2.ZERO:
@@ -97,6 +96,12 @@ func player_contrl():
 func change_action( actionTp : AnimationData.ActionType):
 	if actionTp == current_type:
 		return
+	if actionTp == AnimationData	.ActionType.Walk:
+		anim_during = anim_during_base *  300 / (player_base.speed + 1)  
+		anim_during = max(0.01,anim_during)
+	else:
+		anim_during = anim_during_base
+	
 	var actionTpStr : String = anim_data.actionTypeDict[actionTp]
 	current_action = anim_data.actions[actionTpStr]
 	anim_index = 0
