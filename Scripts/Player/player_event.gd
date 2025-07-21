@@ -37,11 +37,13 @@ func setSound(frame:AnimationData.Frame,dict:Dictionary):
 		playback.play_stream(frame.audio_clip)
 
 func setMove(frame:AnimationData.Frame,dict:Dictionary):	
-	var tween = player.create_tween().set_loops()
-	var distance = float(frame.value)
+	var tween := player.create_tween()                       # 创建补间
+	var distance := float(frame.value) * 0.01 * player.player_base.speed
 	if spriteBody.flip_h:
-		distance = -1 * distance
-	var duration = distance * 1.0 / player.player_base.speed
-	tween.tween_property(player, "position:x", player.position.x + distance, duration)
+		distance *= -1.0
+	var duration : float = float(frame.value) * 0.01
+	tween.set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT).tween_property(player, "position:x", player.position.x + distance, duration)
+	# 播完立即销毁 Tween，释放对属性的独占
+	tween.finished.connect(tween.kill)
 	
 	
