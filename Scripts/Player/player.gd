@@ -18,7 +18,9 @@ var anim_index : int
 var anim_length : int
 var anim_wait : int
 
-var move_speed : float = 300
+var catskillkeys = {AnimationData.ActionType.Idle:1,
+AnimationData.ActionType.Walk:1,
+AnimationData.ActionType.nAttack:1}
 
 
 func _ready():
@@ -63,10 +65,10 @@ func  _process(delta: float) -> void:
 		return
 	if player_base.dead:
 		return
-		 
-	velocity = Input.get_vector("left","right","up","down") * player_base.speed	
+	if current_type == AnimationData.ActionType.Idle or current_type == AnimationData.ActionType.Walk:	 
+		velocity = Input.get_vector("left","right","up","down") * player_base.speed	
 	
-var anim_during_base = 0.0335
+var anim_during_base = 0.034
 var anim_during = 0
 var last_pro = 0
 	
@@ -75,7 +77,7 @@ func _physics_process(delta: float) -> void:
 		return 
 	if current_type == AnimationData.ActionType.Idle or current_type == AnimationData.ActionType.Walk:
 		player_contrl()
-		
+	move_and_slide()	
 	if last_pro > anim_during:
 		_anim_process()
 		last_pro = 0
@@ -91,11 +93,14 @@ func player_contrl():
 		elif velocity.x < 0:
 			spriteBody.flip_h = true
 		change_action(AnimationData.ActionType.Walk)
-	move_and_slide()
+	
 
-func change_action( actionTp : AnimationData.ActionType):
+func change_action(actionTp : AnimationData.ActionType,strong:bool = false):
 	if actionTp == current_type:
 		return
+	if current_type != AnimationData.ActionType.None:
+		if not strong and not catskillkeys.has(current_type):
+				return	
 	if actionTp == AnimationData	.ActionType.Walk:
 		anim_during = anim_during_base *  300 / (player_base.speed + 1)  
 		anim_during = max(0.01,anim_during)
@@ -108,6 +113,7 @@ func change_action( actionTp : AnimationData.ActionType):
 	anim_wait = 0
 	anim_length = current_action.frames.size()
 	current_type = actionTp
+	velocity = Vector2.ZERO
 			
 func _anim_process() -> void:
 	if current_type == AnimationData.ActionType.None:
@@ -116,6 +122,7 @@ func _anim_process() -> void:
 		anim_wait -= 1
 		return
 	if anim_index > anim_length - 1:
+		current_type = AnimationData.ActionType.None
 		change_action(AnimationData.ActionType.Idle)
 	var frame = current_action.frames[anim_index]
 	player_event.calls(frame.type,[frame,current_action.data])
@@ -129,5 +136,5 @@ func _anim_process() -> void:
 			
 		
 func setDelay(frame:AnimationData.Frame,dict:Dictionary):
-	anim_wait = int(frame.value)
+	anim_wait = int( float(frame.value) * 0.5)
 	

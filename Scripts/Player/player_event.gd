@@ -14,7 +14,6 @@ func init(py : NXPlayer):
 	register("setSound",setSound)
 	register("setMove",setMove)
 
-
 var _registry := {}
 
 # 允许注册任意 Callable（普通方法或闭包）
