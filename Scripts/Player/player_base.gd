@@ -1,6 +1,7 @@
 extends RefCounted
 class_name PlayerBase
 
+var id : String
 var name : String
 var lv : int = 1
 var exp : int  = 0
@@ -11,6 +12,7 @@ var baseX : float = 0
 var baseY : float = 0
 
 var dead : bool = false
+var current_type : AnimationData.ActionType 
 
 func init_by_idle(data : AnimationData.Action):
 	var dict = data.data
@@ -20,3 +22,23 @@ func init_by_idle(data : AnimationData.Action):
 	speed = float(dict['coldDown'])
 	baseX = float(dict['attackRangeX'])
 	baseY = float(dict['attackRangeY'])
+
+func pd_idle_walk():
+	if current_type == AnimationData.ActionType.Idle or current_type == AnimationData.ActionType.Walk:
+		return true
+	return false	
+	
+func pd_current(actionTp : AnimationData.ActionType):
+	if actionTp == current_type:
+		return true
+	return false
+
+func pd_currents(actionTps):
+	if not actionTps:
+		return false
+	if actionTps.has(current_type):
+		return true
+	return false
+	
+func set_current(actionTp : AnimationData.ActionType):
+	current_type = actionTp

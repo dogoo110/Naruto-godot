@@ -12,13 +12,12 @@ var player_base : PlayerBase
 var player_event : PlayerEvent
 
 
-var current_type : AnimationData.ActionType 
 var current_action : AnimationData.Action
 var anim_index : int
 var anim_length : int
 var anim_wait : int
 
-var catskillkeys = {AnimationData.ActionType.Idle:1,
+var catskillkeys:Dictionary = {AnimationData.ActionType.Idle:1,
 AnimationData.ActionType.Walk:1,
 AnimationData.ActionType.nAttack:1}
 
@@ -65,7 +64,7 @@ func  _process(delta: float) -> void:
 		return
 	if player_base.dead:
 		return
-	if current_type == AnimationData.ActionType.Idle or current_type == AnimationData.ActionType.Walk:	 
+	if player_base.pd_idle_walk():	 
 		velocity = Input.get_vector("left","right","up","down") * player_base.speed	
 	
 var anim_during_base = 0.034
@@ -75,7 +74,7 @@ var last_pro = 0
 func _physics_process(delta: float) -> void:
 	if player_base.dead:
 		return 
-	if current_type == AnimationData.ActionType.Idle or current_type == AnimationData.ActionType.Walk:
+	if player_base.pd_idle_walk():
 		player_contrl()
 	move_and_slide()	
 	if last_pro > anim_during:
@@ -96,10 +95,10 @@ func player_contrl():
 	
 
 func change_action(actionTp : AnimationData.ActionType,strong:bool = false):
-	if actionTp == current_type:
+	if player_base.pd_current(actionTp):
 		return
-	if current_type != AnimationData.ActionType.None:
-		if not strong and not catskillkeys.has(current_type):
+	if not player_base.pd_current(AnimationData.ActionType.None):
+		if not strong and not player_base.pd_currents(catskillkeys):
 				return	
 	if actionTp == AnimationData	.ActionType.Walk:
 		anim_during = anim_during_base *  300 / (player_base.speed + 1)  
@@ -112,27 +111,28 @@ func change_action(actionTp : AnimationData.ActionType,strong:bool = false):
 	anim_index = 0
 	anim_wait = 0
 	anim_length = current_action.frames.size()
-	current_type = actionTp
+	player_base.set_current(actionTp)
 	velocity = Vector2.ZERO
 			
 func _anim_process() -> void:
-	if current_type == AnimationData.ActionType.None:
+	if player_base.pd_current( AnimationData.ActionType.None):
 		return 
 	if anim_wait > 0:
 		anim_wait -= 1
 		return
 	if anim_index > anim_length - 1:
-		current_type = AnimationData.ActionType.None
+		player_base.set_current(AnimationData.ActionType.None)
 		change_action(AnimationData.ActionType.Idle)
 	var frame = current_action.frames[anim_index]
 	player_event.calls(frame.type,[frame,current_action.data])
 		
 	anim_index += 1
 	if anim_index > anim_length - 1:
-		if current_type == AnimationData.ActionType.Idle or current_type == AnimationData.ActionType.Walk:
+		if player_base.pd_idle_walk():
 			anim_index = 0
 		else:
 			anim_wait += 5
+
 			
 		
 func setDelay(frame:AnimationData.Frame,dict:Dictionary):
