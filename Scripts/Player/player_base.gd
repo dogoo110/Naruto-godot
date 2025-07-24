@@ -1,7 +1,11 @@
 extends RefCounted
 class_name PlayerBase
 
-var id : String
+var client_id : String
+var client_name : String
+var team : int = 0
+var tag : int = 0
+
 var name : String
 var lv : int = 1
 var exp : int  = 0
@@ -11,7 +15,9 @@ var speed : float = 0
 var baseX : float = 0
 var baseY : float = 0
 
+
 var dead : bool = false
+var jump : bool = false
 var current_type : AnimationData.ActionType 
 
 func init_by_idle(data : AnimationData.Action):

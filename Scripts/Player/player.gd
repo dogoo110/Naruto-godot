@@ -10,6 +10,7 @@ class_name NXPlayer
 var anim_data: AnimationData
 var player_base : PlayerBase
 var player_event : PlayerEvent
+var player_rec : PlayerRec
 
 
 var current_action : AnimationData.Action
@@ -26,6 +27,7 @@ func _ready():
 	player_base = PlayerBase.new()
 	player_event = PlayerEvent.new()
 	anim_data = AnimationData.new()
+	player_rec = PlayerRec.new()
 	
 	audioBody.stream = poly_stream
 	audioBody.play()
@@ -33,9 +35,12 @@ func _ready():
 	anim_data.load_from_xml("res://Assert/Element/Naruto/Naruto.xml")   # 你的 XML 文件名
 	
 	player_base.init_by_idle(anim_data.actions['Idle'])
-	player_event.init(self,player_base)
+	player_event.init(self,spriteBody,audioBody,player_base)
+	player_rec.init(self,spriteBody,audioBody,player_base)
+	
 	#其他事件注册
 	player_event.register("setDelay",setDelay)
+	player_event.register("delay_action",delay_action)
 	
 	
 	change_action(AnimationData.ActionType.Idle)
@@ -113,6 +118,9 @@ func change_action(actionTp : AnimationData.ActionType,strong:bool = false):
 	anim_length = current_action.frames.size()
 	player_base.set_current(actionTp)
 	velocity = Vector2.ZERO
+	if player_base.jump:
+		spriteBody.position.y = 0
+		player_base.jump = false
 			
 func _anim_process() -> void:
 	if player_base.pd_current( AnimationData.ActionType.None):
@@ -138,3 +146,7 @@ func _anim_process() -> void:
 func setDelay(frame:AnimationData.Frame,dict:Dictionary):
 	anim_wait = int( float(frame.value) * 0.5)
 	
+#delay_action事件
+func delay_action(seconds: float, callback: Callable) -> void:
+	await get_tree().create_timer(seconds).timeout
+	callback.call()
