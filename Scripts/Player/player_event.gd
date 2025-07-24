@@ -1,12 +1,14 @@
 extends RefCounted
 class_name PlayerEvent
 
-var player:NXPlayer
+var player:Node2D
+var player_base : PlayerBase
 var spriteBody : Sprite2D
 var audioBody : AudioStreamPlayer
 
-func init(py : NXPlayer):
+func init(py : Node2D, base : PlayerBase):
 	player = py
+	player_base = base
 	spriteBody = py.spriteBody
 	audioBody = py.audioBody
 	register("",frameName)
@@ -37,7 +39,7 @@ func setSound(frame:AnimationData.Frame,dict:Dictionary):
 
 func setMove(frame:AnimationData.Frame,dict:Dictionary):	
 	var tween := player.create_tween()                       # 创建补间
-	var distance := float(frame.value) * 0.01 * player.player_base.speed
+	var distance := float(frame.value) * 0.01 * player_base.speed
 	if spriteBody.flip_h:
 		distance *= -1.0
 	var duration : float = float(frame.value) * 0.01

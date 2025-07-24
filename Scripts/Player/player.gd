@@ -33,7 +33,7 @@ func _ready():
 	anim_data.load_from_xml("res://Assert/Element/Naruto/Naruto.xml")   # 你的 XML 文件名
 	
 	player_base.init_by_idle(anim_data.actions['Idle'])
-	player_event.init(self)
+	player_event.init(self,player_base)
 	#其他事件注册
 	player_event.register("setDelay",setDelay)
 	
