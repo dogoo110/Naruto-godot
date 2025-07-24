@@ -32,7 +32,7 @@ func _ready():
 	audioBody.stream = poly_stream
 	audioBody.play()
 	
-	anim_data.load_from_xml("res://Assert/Element/Naruto/Naruto.xml")   # 你的 XML 文件名
+	anim_data.load_from_xml("res://Assert/Element/Hinata/Hinata.xml")   # 你的 XML 文件名
 	
 	player_base.init_by_idle(anim_data.actions['Idle'])
 	player_event.init(self,spriteBody,audioBody,player_base)
@@ -40,7 +40,7 @@ func _ready():
 	
 	#其他事件注册
 	player_event.register("setDelay",setDelay)
-	player_event.register("delay_action",delay_action)
+
 	
 	
 	change_action(AnimationData.ActionType.Idle)
@@ -106,7 +106,7 @@ func change_action(actionTp : AnimationData.ActionType,strong:bool = false):
 		if not strong and not player_base.pd_currents(catskillkeys):
 				return	
 	if actionTp == AnimationData	.ActionType.Walk:
-		anim_during = anim_during_base *  300 / (player_base.speed + 1)  
+		anim_during = anim_during_base *  500 / (player_base.speed + 1)  
 		anim_during = max(0.01,anim_during)
 	else:
 		anim_during = anim_during_base
@@ -144,9 +144,9 @@ func _anim_process() -> void:
 			
 		
 func setDelay(frame:AnimationData.Frame,dict:Dictionary):
-	anim_wait = int( float(frame.value) * 0.5)
+	anim_wait = int(float(frame.value) * 0.5)
 	
 #delay_action事件
-func delay_action(seconds: float, callback: Callable) -> void:
+func delay_action(seconds: float, callback: Callable,args : Array = []) -> void:
 	await get_tree().create_timer(seconds).timeout
-	callback.call()
+	callback.callv(args)

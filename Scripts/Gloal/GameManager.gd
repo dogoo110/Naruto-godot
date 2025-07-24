@@ -1,15 +1,10 @@
 extends Node
 
+var client_id : String
+var client_name : String
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+var chooseName : String
+var chooseTeam : int = 0
 
 
 # 创建一个名称到值的映射

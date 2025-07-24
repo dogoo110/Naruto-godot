@@ -55,12 +55,12 @@ func setAttackBox(frame:AnimationData.Frame,dict:Dictionary):
 
 
 func setJump(frame:AnimationData.Frame,dict:Dictionary):
-	spriteBody.position.y = 300
+	spriteBody.position.y = -100
 	player_base.jump = true
 
 func stopJump(frame:AnimationData.Frame,dict:Dictionary):
 	var time = float(frame.value) * 0.01
-	calls("delay_action",[time,stopJumpEvent])
+	player.delay_action(time,stopJumpEvent)
 	
 func stopJumpEvent():
 	player_base.jump = false	

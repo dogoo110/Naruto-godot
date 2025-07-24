@@ -77,6 +77,7 @@ texture = ExtResource("4_gvd5l")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 y_sort_enabled = true
+texture_repeat = 2
 
 [node name="bg" type="Sprite2D" parent="Camera2D"]
 z_index = 75

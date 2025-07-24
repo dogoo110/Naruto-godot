@@ -15,6 +15,7 @@ spriteBody = NodePath("sprite")
 audioBody = NodePath("audio")
 
 [node name="sprite" type="Sprite2D" parent="."]
+clip_children = 2
 z_index = 100
 y_sort_enabled = true
 scale = Vector2(2.5, 2.5)

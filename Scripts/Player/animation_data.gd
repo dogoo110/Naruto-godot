@@ -46,6 +46,7 @@ class Frame:
 	var value : String = ""
 	var sprite : Texture2D = null
 	var audio_clip : AudioStream = null
+	var offset : Vector2
 
 class Action:
 	var name: String
@@ -143,6 +144,7 @@ func load_from_xml(path: String) -> void:
 
 			XMLParser.NODE_ELEMENT_END:
 				pass
+
 	
 # ==========================
 # 工具：按名字取属性值
