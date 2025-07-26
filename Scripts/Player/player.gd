@@ -32,7 +32,11 @@ func _ready():
 	audioBody.stream = poly_stream
 	audioBody.play()
 	
-	anim_data.load_from_xml("res://Assert/Element/Hinata/Hinata.xml")   # 你的 XML 文件名
+	var player_name = GameManager.chooseName
+	if not player_name:
+		player_name = "Naruto"
+	
+	anim_data.load_from_xml("res://Assert/Element/"+player_name+"/"+player_name+".xml")   # 你的 XML 文件名
 	
 	player_base.init_by_idle(anim_data.actions['Idle'])
 	player_event.init(self,spriteBody,audioBody,player_base)
@@ -144,7 +148,8 @@ func _anim_process() -> void:
 			
 		
 func setDelay(frame:AnimationData.Frame,dict:Dictionary):
-	anim_wait = int(float(frame.value) * 0.5)
+	var framewait = float(frame.value) * 0.01 / anim_during_base
+	anim_wait = int(framewait)
 	
 #delay_action事件
 func delay_action(seconds: float, callback: Callable,args : Array = []) -> void:

@@ -30,10 +30,12 @@ func _on_esc_pressed():
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-
 	var roles = role_node.get_children()
+	GameManager.chooseName = ""
 	for role in roles:
 		if role is TextureButton:
+			if not GameManager.chooseName:
+				GameManager.chooseName = roles[0].name
 			var role_btn = role as TextureButton
 			role_btn.pressed.connect(role_event.bind(role.name))
 	start_btn.pressed.connect(start_event)
@@ -44,6 +46,8 @@ func role_event(hero_name):
 	var sprite_tx_txt = load("res://Assert/Select/"+hero_name+"_font.png")
 	tx.texture = sprite_tx
 	tx_txt.texture = sprite_tx_txt
+	
+	GameManager.chooseName = hero_name
 
 func start_event():
 	start_btn.disabled = true
