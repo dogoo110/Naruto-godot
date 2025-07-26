@@ -1,8 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://barca0wg3qilt"]
+[gd_scene load_steps=3 format=3 uid="uid://barca0wg3qilt"]
 
 [ext_resource type="Script" uid="uid://k64wq3euhlor" path="res://Scripts/Trainning/trainning.gd" id="1_fodrd"]
 [ext_resource type="PackedScene" uid="uid://8bq8aha1xcrp" path="res://Prafabs/map/map_all_01.tscn" id="1_tmtrf"]
-[ext_resource type="PackedScene" uid="uid://o2kn0fhthy3o" path="res://Prafabs/player0.tscn" id="3_fodrd"]
 
 [node name="Trainning" type="Node2D"]
 y_sort_enabled = true
@@ -13,9 +12,5 @@ select_scene_path = "uid://c5r48mtlkmapu"
 
 [node name="map_all_01" parent="." instance=ExtResource("1_tmtrf")]
 
-[node name="Player" parent="." instance=ExtResource("3_fodrd")]
-position = Vector2(-237, 15)
-isPlayer = true
-
-[node name="Player2" parent="." instance=ExtResource("3_fodrd")]
-position = Vector2(-247, 176)
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(-400, 100)

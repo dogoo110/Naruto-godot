@@ -3,7 +3,7 @@ class_name NXPlayer
 
 @export var spriteBody : Sprite2D
 @export var audioBody : AudioStreamPlayer
-@onready var poly_stream = AudioStreamPolyphonic.new()
+var poly_stream : AudioStreamPolyphonic
 
 @export var isPlayer:bool
 
@@ -22,19 +22,27 @@ var catskillkeys:Dictionary = {AnimationData.ActionType.Idle:1,
 AnimationData.ActionType.Walk:1,
 AnimationData.ActionType.nAttack:1}
 
+class InitPerson:
+	var player_name : String
+	var isPlayer : bool
+	var isBack : bool
 
-func _ready():
+
+func init_person(init_person : InitPerson):
+	var player_name = init_person.player_name
+	isPlayer = init_person.isPlayer
+	if init_person.isBack:
+		spriteBody.flip_h = true
+	
 	player_base = PlayerBase.new()
 	player_event = PlayerEvent.new()
 	anim_data = AnimationData.new()
 	player_rec = PlayerRec.new()
 	
+	poly_stream = AudioStreamPolyphonic.new() 
+	
 	audioBody.stream = poly_stream
 	audioBody.play()
-	
-	var player_name = GameManager.chooseName
-	if not player_name:
-		player_name = "Naruto"
 	
 	anim_data.load_from_xml("res://Assert/Element/"+player_name+"/"+player_name+".xml")   # 你的 XML 文件名
 	
