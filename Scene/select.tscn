@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://c5r48mtlkmapu"]
+[gd_scene load_steps=23 format=3 uid="uid://c5r48mtlkmapu"]
 
 [ext_resource type="Script" uid="uid://co8jrfx7dvaq" path="res://Scripts/Select/select.gd" id="1_1xcod"]
 [ext_resource type="Texture2D" uid="uid://ep83m35vxjfq" path="res://Assert/red_bg.png" id="1_amjvy"]
@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://bbxxhjswgtf60" path="res://Assert/Select/Kakashi_select.png" id="12_dy3r5"]
 [ext_resource type="Texture2D" uid="uid://crgqseahlpqp3" path="res://Assert/Select/Hinata_select.png" id="13_hueqf"]
 [ext_resource type="Texture2D" uid="uid://dml5uo15k1nat" path="res://Assert/Select/Neji_select.png" id="14_5s60g"]
+[ext_resource type="Texture2D" uid="uid://c4lqdu3bmb7s0" path="res://Assert/Select/Choji_select.png" id="15_1pm7v"]
 [ext_resource type="Texture2D" uid="uid://bjanvctywgsco" path="res://Assert/Select/Tobirama_select.png" id="15_jgcfa"]
 [ext_resource type="Texture2D" uid="uid://bq5wab78kym84" path="res://Assert/Select/Minato_select.png" id="16_gecys"]
 [ext_resource type="Texture2D" uid="uid://b74oaxf6853uf" path="res://Assert/Select/Tsunade_select.png" id="17_ewo4y"]
@@ -143,6 +144,14 @@ offset_right = 509.0
 offset_bottom = 285.0
 scale = Vector2(2, 2)
 texture_normal = ExtResource("13_hueqf")
+
+[node name="Choji" type="TextureButton" parent="CanvasLayer/Roles"]
+offset_left = 788.0
+offset_top = 220.0
+offset_right = 828.0
+offset_bottom = 285.0
+scale = Vector2(2, 2)
+texture_normal = ExtResource("15_1pm7v")
 
 [node name="Neji" type="TextureButton" parent="CanvasLayer/Roles"]
 offset_left = 621.0

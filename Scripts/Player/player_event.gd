@@ -17,6 +17,8 @@ func init(py : Node2D,spbody:Sprite2D,audioBy:AudioStreamPlayer,base : PlayerBas
 	register("setMove",setMove)
 	register("setJump",setJump)
 	register("stopJump",stopJump)
+	register("setCharge",setCharge)
+	register("setChargeB",setChargeB)
 
 var _registry := {}
 
@@ -40,18 +42,21 @@ func setSound(frame:AnimationData.Frame,dict:Dictionary):
 		playback.play_stream(frame.audio_clip)
 
 func setMove(frame:AnimationData.Frame,dict:Dictionary):	
-	var tween := player.create_tween()                       # 创建补间
-	var distance := float(frame.value) * 0.01 * player_base.speed
-	if spriteBody.flip_h:
-		distance *= -1.0
-	var duration : float = float(frame.value) * 0.01
-	tween.set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT).tween_property(player, "position:x", player.position.x + distance, duration)
-	# 播完立即销毁 Tween，释放对属性的独占
-	tween.finished.connect(tween.kill)
+	var value = float(frame.value)
+	player._charge_event(value,true)
 
 func setAttackBox(frame:AnimationData.Frame,dict:Dictionary):
 	#TODO 
 	pass
+	
+	
+func setCharge(frame:AnimationData.Frame,dict:Dictionary):
+	var value = float(frame.value)
+	player._charge_event(value,true)
+
+func setChargeB(frame:AnimationData.Frame,dict:Dictionary):
+	var value = float(frame.value)
+	player._charge_event(value,false)
 
 
 func setJump(frame:AnimationData.Frame,dict:Dictionary):

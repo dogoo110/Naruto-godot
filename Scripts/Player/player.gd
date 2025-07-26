@@ -87,13 +87,20 @@ func  _process(delta: float) -> void:
 var anim_during_base = 0.034
 var anim_during = 0
 var last_pro = 0
+
+var charge_timer : float
+var is_coll : bool
+var charge_velocity : Vector2
 	
 func _physics_process(delta: float) -> void:
 	if player_base.dead:
 		return 
 	if player_base.pd_idle_walk():
 		player_contrl()
-	move_and_slide()	
+	if charge_timer > 0:
+		_charge_process(delta)
+	else:
+		move_and_slide()	
 	if last_pro > anim_during:
 		_anim_process()
 		last_pro = 0
@@ -133,6 +140,14 @@ func change_action(actionTp : AnimationData.ActionType,strong:bool = false):
 	if player_base.jump:
 		spriteBody.position.y = 0
 		player_base.jump = false
+
+func _charge_process(delta : float) -> void:
+	var collision = move_and_collide(charge_velocity * delta)
+	charge_timer -= delta
+	if is_coll and collision:
+		# 碰到障碍或敌人，立即停止冲刺
+		charge_timer = 0.0
+		charge_velocity = Vector2.ZERO
 			
 func _anim_process() -> void:
 	if player_base.pd_current( AnimationData.ActionType.None):
@@ -163,3 +178,26 @@ func setDelay(frame:AnimationData.Frame,dict:Dictionary):
 func delay_action(seconds: float, callback: Callable,args : Array = []) -> void:
 	await get_tree().create_timer(seconds).timeout
 	callback.callv(args)
+	
+	
+func _charge_event(dis : float,isColl : bool):
+	var time = 0.1
+	if not isColl:
+		set_collision_layer_value(2,false)
+		set_collision_mask_value(2,false)
+		time = 0.4
+	var direc : int  = 1
+	if spriteBody.flip_h:
+		direc = -1
+	charge_velocity = Vector2(direc * dis / time, 0)
+	charge_timer = time
+	is_coll = isColl
+	if not isColl:
+		await get_tree().create_timer(time).timeout
+		set_collision_layer_value(2,true)
+		set_collision_mask_value(2,true)
+
+	
+		
+	
+	

@@ -11,6 +11,8 @@ load_path = "res://.godot/imported/Naruto_Idle_001.png-11bb15b6f5f6c845af26afb6f
 [node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("spriteBody", "audioBody")]
 z_index = 100
 y_sort_enabled = true
+collision_layer = 2
+collision_mask = 3
 platform_floor_layers = 4278190080
 script = ExtResource("1_wqcbt")
 spriteBody = NodePath("sprite")
