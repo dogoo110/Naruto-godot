@@ -146,6 +146,7 @@ scale = Vector2(2, 2)
 texture_normal = ExtResource("13_hueqf")
 
 [node name="Choji" type="TextureButton" parent="CanvasLayer/Roles"]
+visible = false
 offset_left = 788.0
 offset_top = 220.0
 offset_right = 828.0
