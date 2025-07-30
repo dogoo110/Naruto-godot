@@ -29,6 +29,10 @@ window/stretch/mode="canvas_items"
 
 project/assembly_name="naex-godot"
 
+[editor]
+
+movie_writer/movie_file="/Users/zhangjp/Documents/project/godot/naex-godot/t1.avi"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/script-ide/plugin.cfg")

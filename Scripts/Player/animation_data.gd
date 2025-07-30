@@ -116,9 +116,15 @@ func load_from_xml(path: String) -> void:
 								var current_frame = Frame.new() 
 								current_frame.frame_name = "frameName"
 								current_frame.value = value
-								var sprite = load(sprite_path + value)
+								var sprite = load(sprite_path + value) as Texture2D
 								if sprite:
-									current_frame.sprite = sprite
+									current_frame.sprite = sprite 
+									var offset = Vector2.ZERO
+									current_frame.offset = offset
+									var height = sprite.get_height() * 0.5
+									var offset_y = 35 - height
+									offset.y = offset_y
+									current_frame.offset = offset
 					
 								current_frames.append(current_frame)
 

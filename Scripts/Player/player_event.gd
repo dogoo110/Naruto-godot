@@ -35,6 +35,7 @@ func calls(alias: StringName, assg: Array = []) -> Variant:
 func frameName(frame:AnimationData.Frame,dict:Dictionary):
 	if frame.sprite:
 		spriteBody.texture = frame.sprite
+		spriteBody.offset = frame.offset
 			
 func setSound(frame:AnimationData.Frame,dict:Dictionary):
 	if frame.audio_clip:

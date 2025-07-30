@@ -1,10 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://o2kn0fhthy3o"]
+[gd_scene load_steps=4 format=3 uid="uid://o2kn0fhthy3o"]
 
 [ext_resource type="Script" uid="uid://bcr57pbepa211" path="res://Scripts/Player/player.gd" id="1_wqcbt"]
 [ext_resource type="Texture2D" uid="uid://cv6jcy67ot0n3" path="res://Assert/Effects/Shadows/shadows.png" id="2_wqcbt"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g2rmq"]
-load_path = "res://.godot/imported/Naruto_Idle_001.png-11bb15b6f5f6c845af26afb6fca46f8a.ctex"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wqcbt"]
 
@@ -22,7 +19,13 @@ audioBody = NodePath("audio")
 z_index = 100
 y_sort_enabled = true
 scale = Vector2(2.5, 2.5)
-texture = SubResource("CompressedTexture2D_g2rmq")
+
+[node name="shadow" type="Sprite2D" parent="sprite"]
+z_index = 99
+y_sort_enabled = true
+position = Vector2(0, 30)
+scale = Vector2(1, 1)
+texture = ExtResource("2_wqcbt")
 
 [node name="audio" type="AudioStreamPlayer" parent="."]
 pitch_scale = 0.5
@@ -31,10 +34,3 @@ pitch_scale = 0.5
 y_sort_enabled = true
 shape = SubResource("CircleShape2D_wqcbt")
 one_way_collision_margin = 0.0
-
-[node name="shadow" type="Sprite2D" parent="."]
-z_index = 99
-y_sort_enabled = true
-position = Vector2(0, 50)
-scale = Vector2(2.5, 2.5)
-texture = ExtResource("2_wqcbt")

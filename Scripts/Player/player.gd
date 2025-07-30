@@ -28,6 +28,7 @@ class InitPerson:
 	var isBack : bool
 
 
+
 func init_person(init_person : InitPerson):
 	var player_name = init_person.player_name
 	isPlayer = init_person.isPlayer
