@@ -26,6 +26,8 @@ class InitPerson:
 	var player_name : String
 	var isPlayer : bool
 	var isBack : bool
+	var team : int
+	var tag : int
 
 func can_attack_normal(person_team : int):
 	if not player_base:
@@ -40,17 +42,20 @@ func can_attack_normal(person_team : int):
 
 
 func init_person(init_person : InitPerson):
-	var player_name = init_person.player_name
-	isPlayer = init_person.isPlayer
-	if init_person.isBack:
-		spriteBody.flip_h = true
-	
 	player_base = PlayerBase.new()
 	player_event = PlayerEvent.new()
 	anim_data = AnimationData.new()
 	player_rec = PlayerRec.new()
 	
 	poly_stream = AudioStreamPolyphonic.new() 
+	
+	var player_name = init_person.player_name
+	isPlayer = init_person.isPlayer
+	if init_person.isBack:
+		spriteBody.flip_h = true
+	player_base.team = init_person.team
+	player_base.tag = init_person.tag
+	
 	
 	audioBody.stream = poly_stream
 	audioBody.play()
@@ -218,7 +223,4 @@ func bf_attack_box(attackVal : AttackBoxVal):
 	print("bf_attack:",attackVal.form_one.name)
 	print("bf_attack:",attackVal.value)
 	print("bf_attack:",attackVal.attackValue)
-	
-		
-	
 	

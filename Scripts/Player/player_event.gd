@@ -66,16 +66,25 @@ func setAttackBox(frame: AnimationData.Frame, dict: Dictionary) -> void:
 	var attack_range_x: float = float(dict.get("attackRangeX", 0.0))
 	var attack_range_y: float = float(dict.get("attackRangeY", 0.0))
 	
+	attack_value += (player_base.lv - 1) * 0.3 * attack_value
+	
+	var base_x = player_base.baseX
+	var base_y = player_base.baseY
 	# 2. 是否方向性攻击（nAttack / cAttack 为 true；aAttack 为 false）
 	var is_fil_attack: bool = attack_type != "aAttack"
 	
 	# 3. 计算攻击者包围盒中心
-	var attacker_center := Vector2(player_base.baseX,player_base.baseY)
-	var scale : Vector2 = spriteBody.scale
-	var sprite_size : Vector2 = spriteBody.texture.get_size()
-	var half_w := sprite_size.x * scale.x * 0.5
-	var half_h := sprite_size.y * scale.y * 0.5
+	var attacker_center := player.position
+	var attacker_scale := spriteBody.scale 
 	
+	#TODO 范围考虑目前暂定
+	attack_range_x = attack_range_x * attacker_scale.x + base_x * 0.5
+	attack_range_y = attack_range_y 
+
+	# 9. 显示攻击范围
+	show_attack_range(attacker_center, attack_range_x, attack_range_y, is_fil_attack)
+	
+
 	# 4. 遍历所有潜在目标
 	var all_targets := player.get_tree().get_nodes_in_group("damageable")  # 需提前将可受伤节点放入该组
 	var is_target = false
@@ -89,7 +98,7 @@ func setAttackBox(frame: AnimationData.Frame, dict: Dictionary) -> void:
 		var dx := target_center.x - attacker_center.x
 		var dy := target_center.y - attacker_center.y
 		# 6. 判断是否在攻击盒内
-		var in_range : bool = abs(dx) <= attack_range_x + half_w and abs(dy) <= attack_range_y + half_h
+		var in_range : bool = abs(dx) <= attack_range_x and abs(dy) <= attack_range_y
 		# 7. 方向性过滤
 		if is_fil_attack:
 			var facing_right := not spriteBody.flip_h
@@ -105,8 +114,31 @@ func setAttackBox(frame: AnimationData.Frame, dict: Dictionary) -> void:
 			target.bf_attack_box(attackVal)   # 在目标脚本实现受击逻辑
 	if is_target and d_sound:
 		play_sound(d_sound)
+		d_sound = null
 	
 
+func show_attack_range(attacker_center: Vector2, attack_range_x: float, attack_range_y: float, is_fil_attack: bool) -> void:
+	# 创建一个 ColorRect 节点来显示攻击范围
+	var attack_range_node : ColorRect = ColorRect.new()
+	attack_range_node.size = Vector2(attack_range_x * 2, attack_range_y * 2)
+	attack_range_node.global_position = attacker_center - Vector2(attack_range_x, attack_range_y)
+	attack_range_node.modulate = Color(1, 0, 0, 0.5)  # 红色，半透明
+	attack_range_node.z_index = 200
+	# 如果是方向性攻击，调整矩形的位置
+	if is_fil_attack:
+		var facing_right := not spriteBody.flip_h
+		if facing_right:
+			attack_range_node.global_position.x = attacker_center.x
+		else:
+			attack_range_node.global_position.x = attacker_center.x - attack_range_x * 2
+
+	# 将攻击范围节点添加到场景树中
+	player.get_tree().current_scene.add_child(attack_range_node)
+	player.delay_action(1,destory,[attack_range_node])
+
+func destory(node : Node):
+	node.queue_free()
+	
 func setCommand(frame:AnimationData.Frame,dict:Dictionary):
 	if frame.value == "setInvisible":
 		player_base.visible = false

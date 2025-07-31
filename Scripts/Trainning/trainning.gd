@@ -25,11 +25,11 @@ func _ready() -> void:
 	var person_name = GameManager.chooseName
 	if not person_name:
 		person_name = "Naruto"
-	init_person(person_name,Vector2(-400,100),true,false)
-	init_person(person_name,Vector2(400,100),false,true)
+	init_person(person_name,Vector2(-400,100),true,false,1)
+	init_person(person_name,Vector2(400,100),false,true,-1)
 
 func init_person(person_name : String,v2 : Vector2,isPlayer:bool = false,
-isBack : bool = false):
+isBack : bool = false,team : int = 0):
 	var person_node = person_init.instantiate() as NXPlayer
 	person_node.position = v2
 	get_tree().current_scene.add_child(person_node)
@@ -38,5 +38,7 @@ isBack : bool = false):
 	init_person.player_name = person_name
 	init_person.isPlayer = isPlayer
 	init_person.isBack = isBack
+	init_person.team = team
+	init_person.tag = 0
 	person_node.init_person(init_person)
 	
