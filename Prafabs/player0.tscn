@@ -5,7 +5,7 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wqcbt"]
 
-[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("spriteBody", "audioBody")]
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("spriteBody", "audioBody") groups=["damageable"]]
 z_index = 100
 y_sort_enabled = true
 collision_layer = 2
@@ -24,7 +24,6 @@ scale = Vector2(2.5, 2.5)
 z_index = 99
 y_sort_enabled = true
 position = Vector2(0, 30)
-scale = Vector2(1, 1)
 texture = ExtResource("2_wqcbt")
 
 [node name="audio" type="AudioStreamPlayer" parent="."]

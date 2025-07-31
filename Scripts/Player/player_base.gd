@@ -18,6 +18,8 @@ var baseY : float = 0
 
 var dead : bool = false
 var jump : bool = false
+var visible : bool = true
+var vincible : bool = false
 var current_type : AnimationData.ActionType 
 
 func init_by_idle(data : AnimationData.Action):
@@ -48,3 +50,8 @@ func pd_currents(actionTps):
 	
 func set_current(actionTp : AnimationData.ActionType):
 	current_type = actionTp
+	
+func re_init():
+	jump = false
+	visible = true
+	vincible = false

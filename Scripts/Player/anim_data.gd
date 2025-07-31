@@ -1,9 +1,6 @@
 extends RefCounted
 class_name AnimationData
 
-
-	
-
 enum ActionType{
 	None,
 	Idle,Walk,Hurt,AirHurt,KnockDown,Float,Dead,nAttack,

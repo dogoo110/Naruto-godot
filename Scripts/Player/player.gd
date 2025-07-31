@@ -27,6 +27,16 @@ class InitPerson:
 	var isPlayer : bool
 	var isBack : bool
 
+func can_attack_normal(person_team : int):
+	if not player_base:
+		return false
+	if player_base.dead:
+		return false
+	if player_base.team == person_team:
+		return false
+	return true
+	
+
 
 
 func init_person(init_person : InitPerson):
@@ -140,7 +150,8 @@ func change_action(actionTp : AnimationData.ActionType,strong:bool = false):
 	velocity = Vector2.ZERO
 	if player_base.jump:
 		spriteBody.position.y = 0
-		player_base.jump = false
+	player_base.re_init()
+		
 
 func _charge_process(delta : float) -> void:
 	var collision = move_and_collide(charge_velocity * delta)
@@ -198,6 +209,15 @@ func _charge_event(dis : float,isColl : bool):
 		set_collision_layer_value(2,true)
 		set_collision_mask_value(2,true)
 
+class AttackBoxVal:
+	var form_one : PlayerBase
+	var value : float
+	var attackValue : String 
+	
+func bf_attack_box(attackVal : AttackBoxVal):
+	print("bf_attack:",attackVal.form_one.name)
+	print("bf_attack:",attackVal.value)
+	print("bf_attack:",attackVal.attackValue)
 	
 		
 	
