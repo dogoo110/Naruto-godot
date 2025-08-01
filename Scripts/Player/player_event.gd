@@ -7,6 +7,7 @@ var spriteBody : Sprite2D
 var audioBody : AudioStreamPlayer
 
 var d_sound : AudioStream
+var lastFrame : AnimationData.Frame
 
 func init(py : Node2D,spbody:Sprite2D,audioBy:AudioStreamPlayer,base : PlayerBase):
 	player = py
@@ -23,6 +24,7 @@ func init(py : Node2D,spbody:Sprite2D,audioBy:AudioStreamPlayer,base : PlayerBas
 	register("setChargeB",setChargeB)
 	register("setAttackBox",setAttackBox)
 	register("setCommand",setCommand)
+	register("setShadow",setShadow)
 
 var _registry := {}
 
@@ -40,6 +42,7 @@ func frameName(frame:AnimationData.Frame,dict:Dictionary):
 	if frame.sprite:
 		spriteBody.texture = frame.sprite
 		spriteBody.offset = frame.offset
+		lastFrame = frame
 		
 func play_sound(audio_clip : AudioStream):
 	if audio_clip:
@@ -170,4 +173,37 @@ func stopJump(frame:AnimationData.Frame,dict:Dictionary):
 func stopJumpEvent():
 	player_base.jump = false	
 	spriteBody.position.y = 0
+
+const COLOR_GREEN := Color(0, 1, 0)           # 绿色
+const COLOR_RED  := Color(1, 0, 0)           # 红色
+
+func setShadow(frame:AnimationData.Frame,dict:Dictionary):
+	if lastFrame == null:
+		return
+	var group = player_base.team
+	var shadow_opacity = 0.7
 	
+	var shadow_lifetime = float(frame.value) * 0.01
+	# 1. 创建独立的阴影节点
+	var shadow := Sprite2D.new()
+	shadow.centered = true
+	shadow.scale = spriteBody.scale
+	shadow.texture = lastFrame.sprite
+	shadow.offset = lastFrame.offset
+	shadow.flip_h = spriteBody.flip_h
+	shadow.modulate = Color(COLOR_RED if group > 0 else COLOR_GREEN, shadow_opacity)
+	shadow.global_position = spriteBody.position
+	shadow.z_index = spriteBody.z_index - 1
+	shadow.visible = false
+	spriteBody.get_parent().add_child(shadow)
+
+	# 2. 两段式定时（先隐藏→后显示→后销毁）
+	var half : float = shadow_lifetime
+	player.delay_action(half,enableShadow,[shadow])
+	player.delay_action(shadow_lifetime * 2,disableShadow,[shadow])
+	
+func enableShadow(shadow : Node):
+	shadow.visible = true
+	
+func disableShadow(shadow : Node):
+	shadow.queue_free()	
