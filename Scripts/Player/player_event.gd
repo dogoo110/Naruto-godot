@@ -79,9 +79,9 @@ func setAttackBox(frame: AnimationData.Frame, dict: Dictionary) -> void:
 	# 3. 计算攻击者包围盒中心
 	var attacker_center := player.position
 	var attacker_scale := spriteBody.scale 
+	var attacker_width := spriteBody.texture.get_width() * attacker_scale.x
 	
-	#TODO 范围考虑目前暂定
-	attack_range_x = attack_range_x * attacker_scale.x + base_x * 0.5
+	attack_range_x = attacker_width + attack_range_x
 	attack_range_y = attack_range_y 
 
 	# 9. 显示攻击范围
