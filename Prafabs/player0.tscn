@@ -20,10 +20,11 @@ z_index = 100
 y_sort_enabled = true
 scale = Vector2(2.5, 2.5)
 
-[node name="shadow" type="Sprite2D" parent="sprite"]
+[node name="shadow" type="Sprite2D" parent="."]
 z_index = 99
 y_sort_enabled = true
-position = Vector2(0, 30)
+position = Vector2(0, 75)
+scale = Vector2(2.5, 2.5)
 texture = ExtResource("2_wqcbt")
 
 [node name="audio" type="AudioStreamPlayer" parent="."]

@@ -79,7 +79,7 @@ func setAttackBox(frame: AnimationData.Frame, dict: Dictionary) -> void:
 	# 3. 计算攻击者包围盒中心
 	var attacker_center := player.position
 	var attacker_scale := spriteBody.scale 
-	var attacker_width := spriteBody.texture.get_width() * attacker_scale.x
+	var attacker_width := spriteBody.texture.get_width() * 0.5
 	
 	attack_range_x = attacker_width + attack_range_x
 	attack_range_y = attack_range_y 
@@ -200,7 +200,7 @@ func setShadow(frame:AnimationData.Frame,dict:Dictionary):
 	# 2. 两段式定时（先隐藏→后显示→后销毁）
 	var half : float = shadow_lifetime
 	player.delay_action(half,enableShadow,[shadow])
-	player.delay_action(shadow_lifetime * 2,disableShadow,[shadow])
+	player.delay_action(shadow_lifetime * 3,disableShadow,[shadow])
 	
 func enableShadow(shadow : Node):
 	shadow.visible = true
