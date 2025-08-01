@@ -81,8 +81,8 @@ func setAttackBox(frame: AnimationData.Frame, dict: Dictionary) -> void:
 	var attacker_scale := spriteBody.scale 
 	var attacker_width := spriteBody.texture.get_width() * 0.5
 	
-	attack_range_x = attacker_width + attack_range_x
-	attack_range_y = attack_range_y 
+	attack_range_x = attacker_width * attacker_scale.x + attack_range_x
+	attack_range_y = attack_range_y * attacker_scale.y
 
 	# 9. 显示攻击范围
 	show_attack_range(attacker_center, attack_range_x, attack_range_y, is_fil_attack)
@@ -123,10 +123,10 @@ func setAttackBox(frame: AnimationData.Frame, dict: Dictionary) -> void:
 func show_attack_range(attacker_center: Vector2, attack_range_x: float, attack_range_y: float, is_fil_attack: bool) -> void:
 	# 创建一个 ColorRect 节点来显示攻击范围
 	var attack_range_node : ColorRect = ColorRect.new()
-	attack_range_node.size = Vector2(attack_range_x * 2, attack_range_y * 2)
-	attack_range_node.global_position = attacker_center - Vector2(attack_range_x, attack_range_y)
-	attack_range_node.modulate = Color(1, 0, 0, 0.5)  # 红色，半透明
-	attack_range_node.z_index = 200
+	attack_range_node.size = Vector2(attack_range_x, attack_range_y)
+	attack_range_node.global_position = attacker_center - Vector2(attack_range_x * 0.5, attack_range_y * 0.5)
+	attack_range_node.modulate = Color(0, 0, 1, 0.5)  # 红色，半透明
+	attack_range_node.z_index = 90
 	# 如果是方向性攻击，调整矩形的位置
 	if is_fil_attack:
 		var facing_right := not spriteBody.flip_h
@@ -198,8 +198,8 @@ func setShadow(frame:AnimationData.Frame,dict:Dictionary):
 	spriteBody.get_parent().add_child(shadow)
 
 	# 2. 两段式定时（先隐藏→后显示→后销毁）
-	var half : float = shadow_lifetime
-	player.delay_action(half,enableShadow,[shadow])
+	var half : float = shadow_lifetime * 0.5
+	player.delay_action(half,enableShadow ,[shadow])
 	player.delay_action(shadow_lifetime * 3,disableShadow,[shadow])
 	
 func enableShadow(shadow : Node):
