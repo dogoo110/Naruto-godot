@@ -133,7 +133,7 @@ func show_attack_range(attacker_center: Vector2, attack_range_x: float, attack_r
 		if facing_right:
 			attack_range_node.global_position.x = attacker_center.x
 		else:
-			attack_range_node.global_position.x = attacker_center.x - attack_range_x * 2
+			attack_range_node.global_position.x = attacker_center.x - attack_range_x
 
 	# 将攻击范围节点添加到场景树中
 	player.get_tree().current_scene.add_child(attack_range_node)
