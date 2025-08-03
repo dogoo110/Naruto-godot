@@ -220,7 +220,8 @@ class AttackBoxVal:
 	var attackValue : String 
 	
 func bf_attack_box(attackVal : AttackBoxVal):
-	print("bf_attack:",attackVal.form_one.name)
-	print("bf_attack:",attackVal.value)
-	print("bf_attack:",attackVal.attackValue)
+	# 无敌情况下 无考虑后续情况
+	if player_base.vincible:
+		return
+	player_rec.bf_attack_box(attackVal)
 	

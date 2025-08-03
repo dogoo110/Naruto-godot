@@ -12,3 +12,9 @@ func init(py : Node2D,spbody:Sprite2D,audioBy:AudioStreamPlayer,base : PlayerBas
 	player_base = base
 	spriteBody = spbody
 	audioBody = audioBy
+
+
+func bf_attack_box(attackVal : NXPlayer.AttackBoxVal):
+	
+	pass
+	
